@@ -56,7 +56,7 @@ mark.c,mark.a{background:none;color:var(--ink);font-weight:500}
 .links a:active{background:#ECEEF1}
 .links .email{padding:8px 0;margin-left:8px;color:var(--muted)}
 .links i{font-size:12px}
-@media(prefers-reduced-motion:reduce){.links a{transition:none}}
+@media(prefers-reduced-motion:reduce){.links a,.btn{transition:none}}
 section{padding:38px 0 12px;scroll-margin-top:86px}
 .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:25px}
 .sec-head h2{font-size:20px;font-weight:600;margin:0;letter-spacing:-.035em}
@@ -77,9 +77,11 @@ section{padding:38px 0 12px;scroll-margin-top:86px}
 .item .vn{font-size:12px;color:var(--ink-2);margin-top:4px}
 .item .vn i{font-style:normal}
 .item .yr{color:var(--muted);font-variant-numeric:tabular-nums}
-.item .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:9px}
-.btn{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:11px;font-weight:500;color:var(--ai);padding:2px 0}
-.btn:hover{text-decoration:underline}
+.item .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:3px 11px;border:1px solid var(--line);border-radius:4px;background:var(--surface);text-decoration:none;font-size:11px;font-weight:400;color:var(--ink-2);transition:background .16s,border-color .16s,color .16s}
+.btn::after{content:'↗';margin-left:2px;font-size:10px;line-height:1;color:#89919A}
+.btn:hover,.btn:focus-visible{background:#F5F6F7;border-color:#AAB2BB;color:var(--ink)}
+.btn:active{background:#ECEEF1}
 .tl{position:relative;padding-left:20px}
 .tl::before{content:'';position:absolute;left:3px;top:7px;bottom:26px;width:1px;background:var(--line)}
 .tl-item{position:relative;padding:0 0 20px}
@@ -141,7 +143,7 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
 .filter button{border:0;border-radius:999px;padding:8px 22px;transition:background .2s,color .2s,box-shadow .2s}
 .filter button[aria-pressed="true"]{background:#fff;box-shadow:0 2px 8px #233b5c0d}
 #pubs{border-top:0;display:grid;gap:12px}
-#pubs .item{border:1px solid #e7ecf2;padding:23px 25px;border-radius:16px;background:#fbfcfe;transition:background .2s,border-color .2s;animation:appear .25s ease-out}
+#pubs .item{border:1px solid #e7ecf2;padding:15px 20px;border-radius:16px;background:#fbfcfe;transition:background .2s,border-color .2s;animation:appear .25s ease-out}
 #pubs .item:hover{background:#f5f8fc;border-color:#cddbed}
 .tag{border-radius:6px;padding:2px 8px}
 .tag.cs{background:#eaf1fc;color:#315e9e}
@@ -150,10 +152,15 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
 .more:after{content:'+';font-size:16px;line-height:1}
 .more[aria-expanded="true"]:after{content:'−'}
 .more:hover{background:#edf3fb;border-color:#cddbed}
+#pubs .item.has-media{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:26px;align-content:start}
+#pubs .item.has-media>*{grid-column:2}
+#pubs .item.has-media>.media{grid-column:1;grid-row:1/span 10;align-self:start;margin:0;aspect-ratio:16/10;border:1px solid #e1e7ef;border-radius:10px;background:#fff;overflow:hidden}
+.media video,.media img{display:block;width:100%;height:100%;object-fit:cover}
 @keyframes appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-#research{padding-top:28px}
-#research .skills{margin:0 0 28px}
-@media(max-width:640px){.skills{grid-template-columns:1fr;gap:12px;margin-top:22px}.skill-card{padding:18px 19px}.intro-background{margin-top:24px}#research{padding-top:24px}#pubs .item{padding:20px}.filter{gap:4px}}
+#publications{padding-top:28px}
+#publications .skills{margin:0 0 28px}
+@media(max-width:760px){#pubs .item.has-media{display:block}#pubs .item.has-media>.media{margin-bottom:16px}}
+@media(max-width:640px){.skills{grid-template-columns:1fr;gap:12px;margin-top:22px}.skill-card{padding:18px 19px}.intro-background{margin-top:24px}#publications{padding-top:24px}#pubs .item{padding:14px 16px}.filter{gap:4px}}
 @media(prefers-reduced-motion:reduce){#pubs .item{animation:none}.filter button,#pubs .item,.more{transition:none}}
 </style>
 </head>
@@ -164,7 +171,7 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
   <div class="wrap nav-in">
     <span class="nav-mark">Yuntae Jeon</span>
     <a href="#focus">About</a>
-    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
     <a href="#patents">Patents</a>
     <a href="#honors">Honors</a>
   </div>
@@ -237,9 +244,9 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
   </header>
 
   <!-- ============ RESEARCH ============ -->
-  <section id="research" class="rv">
+  <section id="publications" class="rv">
     <div class="sec-head">
-      <h2>Research</h2>
+      <h2>Publications</h2>
       <span class="rule"></span>
     </div>
 
@@ -268,38 +275,42 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
 
     <div class="list" id="pubs">
 
-      <article class="item" data-d="ai">
+      <article class="item has-media" data-d="ai">
+        <div class="media"><video data-src="/assets/publications/VLSplat_Vision-Language_Guided/thumb.mp4" muted loop playsinline preload="metadata"></video></div>
         <div class="t">VLSplat: Vision-Language Guided Object-Centric 3D Gaussian Splatting via Scene Graph</div>
         <div class="au"><em>Yuntae Jeon</em>, Younho Jeon, Sujin Jin, Sungho Jo, Seunghee Park</div>
         <div class="vn"><i>Conference on Neural Information Processing Systems (NeurIPS)</i> · <span style="color:var(--ai);font-weight:600">🎉 Spotlight (Top 1%)</span> · <span class="yr">2026</span></div>
       </article>
 
-      <article class="item" data-d="civil">
-        <div class="t">Neural radiance fields for construction site scene representation and progress evaluation with BIM</div>
+      <article class="item has-media" data-d="civil">
+        <div class="media"><video poster="/assets/publications/Neural_radiance_fields/thumbnail.webp?v=1" data-src="/assets/publications/Neural_radiance_fields/thumb.mp4?v=1" data-still="4.8" muted loop playsinline preload="metadata"></video></div>
+        <div class="t"><a href="/publications/Neural_radiance_fields.html">Neural radiance fields for construction site scene representation and progress evaluation with BIM</a></div>
         <div class="au"><em>Yuntae Jeon</em>, Dai Quoc Tran, Khoa Tran Dang Vo, Jaehyun Jeon, Minsoo Park, Seunghee Park</div>
         <div class="vn"><i>Automation in Construction</i> · <span class="yr">2025</span></div>
-        <div class="row"><a class="btn" href="https://doi.org/10.1016/j.autcon.2025.106013" target="_blank" rel="noopener">link</a></div>
+        <div class="row"><a class="btn" href="/publications/Neural_radiance_fields.html">Project Page</a><a class="btn" href="https://doi.org/10.1016/j.autcon.2025.106013" target="_blank" rel="noopener">Paper</a><a class="btn" href="https://github.com/yuntaeJ/NeRF-BIM-Omniverse" target="_blank" rel="noopener">Code</a></div>
       </article>
 
-      <article class="item" data-d="civil">
-        <div class="t">Vision-Based Motion Prediction for Construction Workers Safety in Real-Time Multi-Camera System</div>
+      <article class="item has-media" data-d="civil">
+        <div class="media"><video poster="/assets/publications/Vision-Based_Motion_Prediction/thumbnail.webp?v=1" data-src="/assets/publications/Vision-Based_Motion_Prediction/thumb.mp4?v=1" data-still="4.6" muted loop playsinline preload="metadata"></video></div>
+        <div class="t"><a href="/publications/Vision-Based_Motion_Prediction.html">Vision-Based Motion Prediction for Construction Workers Safety in Real-Time Multi-Camera System</a></div>
         <div class="au"><em>Yuntae Jeon</em>, Dai Quoc Tran, Almo Senja Kulinan, Taeheon Kim, Minsoo Park, Seunghee Park</div>
         <div class="vn"><i>Advanced Engineering Informatics</i> · <span class="yr">2024</span></div>
-        <div class="row"><a class="btn" href="https://doi.org/10.1016/j.aei.2024.102898" target="_blank" rel="noopener">link</a></div>
+        <div class="row"><a class="btn" href="/publications/Vision-Based_Motion_Prediction.html">Project Page</a><a class="btn" href="https://doi.org/10.1016/j.aei.2024.102898" target="_blank" rel="noopener">Paper</a></div>
       </article>
 
       <article class="item" data-d="civil">
         <div class="t">Leveraging Semi-Supervised Learning for Domain Adaptation: Enhancing Safety at Construction Sites through Long-Tailed Object Detection</div>
         <div class="au">Dai Quoc Tran, <em>Yuntae Jeon</em>, Armstrong Ahboah, Jinyeong Bak, Minsoo Park, Seunghee Park</div>
         <div class="vn"><i>ASCE's Journal of Construction Engineering and Management</i> · <span class="yr">2024</span></div>
-        <div class="row"><a class="btn" href="https://ascelibrary.org/doi/10.1061/JCEMD4.COENG-15259" target="_blank" rel="noopener">link</a></div>
+        <div class="row"><a class="btn" href="https://ascelibrary.org/doi/10.1061/JCEMD4.COENG-15259" target="_blank" rel="noopener">Paper</a></div>
       </article>
 
-      <article class="item" data-d="ai">
-        <div class="t">MSD: A Benchmark Dataset for Floor Plan Generation of Building Complexes</div>
+      <article class="item has-media" data-d="ai">
+        <div class="media"><img src="/assets/publications/MSD_A_Benchmark/thumbnail.webp?v=1" alt="MSD floor plan, graph and building structure representations" width="960" height="600"></div>
+        <div class="t"><a href="https://caspervanengelenburg.github.io/msd-eccv24-page/" target="_blank" rel="noopener">MSD: A Benchmark Dataset for Floor Plan Generation of Building Complexes</a></div>
         <div class="au">Casper van Engelenburg, Fatemeh Mostafavi, Emanuel Kuhn, <em>Yuntae Jeon</em>, Michael Franzen, Matthias Standfest, Jan van Gemert, Seyran Khademi</div>
         <div class="vn"><i>European Conference on Computer Vision (ECCV)</i> · <span class="yr">2024</span></div>
-        <div class="row"><a class="btn" href="https://caspervanengelenburg.github.io/msd-eccv24-page/" target="_blank" rel="noopener">Project</a></div>
+        <div class="row"><a class="btn" href="https://caspervanengelenburg.github.io/msd-eccv24-page/" target="_blank" rel="noopener">Project Page</a><a class="btn" href="https://doi.org/10.1007/978-3-031-73636-0_4" target="_blank" rel="noopener">Paper</a><a class="btn" href="https://github.com/caspervanengelenburg/msd" target="_blank" rel="noopener">Code</a><a class="btn" href="https://www.kaggle.com/datasets/caspervanengelenburg/modified-swiss-dwellings" target="_blank" rel="noopener">Data</a></div>
       </article>
 
       <article class="item" data-d="ai">
@@ -323,11 +334,12 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
         <div class="row"><a class="btn" href="https://www.spiedigitallibrary.org/conference-proceedings-of-spie/12949/3007717/Multi-modal-AI-based-water-pipeline-data-accumulation-and-leakage/10.1117/12.3007717.short" target="_blank" rel="noopener">Paper</a></div>
       </article>
 
-      <article class="item" data-d="ai">
-        <div class="t">Leveraging Future Trajectory Prediction for Multi-Camera People Tracking</div>
+      <article class="item has-media" data-d="ai">
+        <div class="media"><img src="/assets/publications/Leveraging_Future_Trajectory/thumbnail.webp?v=1" alt="Overview of single-camera and multi-camera tracking with future trajectory prediction" width="960" height="600"></div>
+        <div class="t"><a href="/publications/Leveraging_Future_Trajectory.html">Leveraging Future Trajectory Prediction for Multi-Camera People Tracking</a></div>
         <div class="au"><em>Yuntae Jeon</em>, Dai Quoc Tran, Minsoo Park, Seunghee Park</div>
         <div class="vn"><i>IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)</i> · <span class="yr">2023</span></div>
-        <div class="row"><a class="btn" href="https://openaccess.thecvf.com/content/CVPR2023W/AICity/html/Jeon_Leveraging_Future_Trajectory_Prediction_for_Multi-Camera_People_Tracking_CVPRW_2023_paper.html" target="_blank" rel="noopener">Paper</a></div>
+        <div class="row"><a class="btn" href="/publications/Leveraging_Future_Trajectory.html">Project Page</a><a class="btn" href="https://openaccess.thecvf.com/content/CVPR2023W/AICity/html/Jeon_Leveraging_Future_Trajectory_Prediction_for_Multi-Camera_People_Tracking_CVPRW_2023_paper.html" target="_blank" rel="noopener">Paper</a><a class="btn" href="https://github.com/yuntaeJ/SCIT-MCMT-Tracking" target="_blank" rel="noopener">Code</a></div>
       </article>
 
     </div>
@@ -343,17 +355,14 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
       <article class="item">
         <div class="t"><a href="https://patents.google.com/patent/US20240078810A1/en" target="_blank" rel="noopener">Image-based object recognition method and system based on learning of environment variable data</a></div>
         <div class="vn">US 2024/0078810 A1 · <span class="yr">2024</span></div>
-        <div class="row"><span class="tag" style="color:var(--muted);border:1px solid var(--line)">United States</span></div>
       </article>
       <article class="item">
         <div class="t"><a href="https://doi.org/10.8080/1020230131723" target="_blank" rel="noopener">Device and Method for Monitoring Industrial Site based on CCTV Cameras</a></div>
         <div class="vn">KR 10-2023-0131723 · <span class="yr">2023</span></div>
-        <div class="row"><span class="tag" style="color:var(--muted);border:1px solid var(--line)">Korea</span></div>
       </article>
       <article class="item">
         <div class="t"><a href="https://doi.org/10.8080/1020230164653" target="_blank" rel="noopener">Zero-Shot Object Detection based River Waste Monitoring System</a></div>
         <div class="vn">KR 10-2023-0164653 · <span class="yr">2023</span></div>
-        <div class="row"><span class="tag" style="color:var(--muted);border:1px solid var(--line)">Korea</span></div>
       </article>
     </div>
     <button class="more" id="morePatents" type="button" aria-controls="patentList" aria-expanded="false" hidden>Show more</button>
@@ -500,6 +509,26 @@ function collection(listId, buttonId, filterId) {
   }));
   render();
 }
+// Paper videos: load and play only while visible; fall back to a plain card if the file is missing.
+// data-still = second to show while paused (so the card never shows a blank first frame).
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Still-image thumbnails: drop the media column if the file is missing.
+document.querySelectorAll('.media img').forEach(img => {
+  img.addEventListener('error', () => { img.closest('.item').classList.remove('has-media'); img.parentElement.remove(); }, { once: true });
+});
+document.querySelectorAll('.media video').forEach(video => {
+  const card = video.closest('.item');
+  let started = false;
+  video.addEventListener('error', () => { card.classList.remove('has-media'); video.parentElement.remove(); }, { once: true });
+  video.addEventListener('loadedmetadata', () => { video.currentTime = Number(video.dataset.still || 0); }, { once: true });
+  video.src = video.dataset.src;
+  new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting && !reduceMotion) {
+      if (!started) { video.currentTime = 0; started = true; }
+      video.play().catch(() => {});
+    } else video.pause();
+  }), { threshold: .35 }).observe(video);
+});
 collection('pubs', null, 'filter');
 collection('patentList', 'morePatents');
 collection('awards', 'moreAwards');

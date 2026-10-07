@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision-Based Motion Prediction for Construction Workers Safety | Yuntae Jeon</title>
+  <meta name="description" content="Vision-Based Motion Prediction for Construction Workers Safety in Real-Time Multi-Camera System — Advanced Engineering Informatics, 2024. Real-time motion prediction of construction workers across multiple CCTV cameras for site safety.">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yuntae Jeon">
+  <meta property="og:title" content="Vision-Based Motion Prediction for Construction Workers Safety in Real-Time Multi-Camera System">
+  <meta property="og:description" content="Advanced Engineering Informatics, 2024. Real-time motion prediction of construction workers across multiple CCTV cameras for site safety.">
+  <meta property="og:url" content="https://yuntaej.github.io/publications/Vision-Based_Motion_Prediction.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Vision-Based Motion Prediction for Construction Workers Safety in Real-Time Multi-Camera System">
+  <meta name="twitter:description" content="Advanced Engineering Informatics, 2024. Real-time motion prediction of construction workers across multiple CCTV cameras for site safety.">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/icons/rocket_icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#fff;--ink:#20242A;--ink-2:#424951;
+  --muted:#626C77;--line:#E1E5E9;--ai:#2456A6;
+  --maxw:820px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;line-height:1.7;letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--ai);outline-offset:5px}
+img,video{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:32px}
+.nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:22px;min-height:64px}
+.nav-mark{font-weight:600;font-size:14px;margin-right:auto;letter-spacing:-.025em;text-decoration:none}
+.nav a.back{color:var(--muted);font-size:12px;text-decoration:none;white-space:nowrap}
+.nav a.back:hover{color:var(--ai)}
+.head{padding:52px 0 8px}
+.venue{font-size:12px;font-weight:600;color:var(--ai);letter-spacing:.01em;margin:0 0 10px}
+h1{font-size:clamp(26px,3.6vw,36px);font-weight:600;line-height:1.28;letter-spacing:-.05em;margin:0 0 16px}
+.au{font-size:14px;color:var(--muted);line-height:1.8;margin:0}
+.au em{font-style:normal;font-weight:600;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 13px;border:1px solid var(--line);border-radius:4px;font-size:12px;color:var(--ink-2);text-decoration:none;transition:background .16s,border-color .16s,color .16s}
+.links a::after{content:'↗';margin-left:2px;font-size:11px;line-height:1;color:#89919A}
+.links a:hover,.links a:focus-visible{background:#F5F6F7;border-color:#AAB2BB;color:var(--ink)}
+.summary{margin:26px 0 0;max-width:62ch;font-size:17px;line-height:1.75;color:var(--ink-2)}
+section{padding:34px 0 4px;scroll-margin-top:64px}
+.media-block{padding-top:28px}
+.media-block+.media-block{padding-top:16px}
+.media-block.tall figure img{max-width:560px;margin-inline:auto}
+.media-block figure{padding:26px;border:1px solid var(--line);border-radius:16px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:18px}
+.sec-head h2{font-size:19px;font-weight:600;margin:0;letter-spacing:-.035em}
+.sec-head .rule{flex:1;height:1px;background:var(--line)}
+p{margin:0 0 14px;color:var(--ink-2);font-size:14.5px;line-height:1.85}
+figure{margin:0}
+figure img,figure video{display:block;width:100%;height:auto;border-radius:8px}
+.hl{margin:0;padding:0;list-style:none;counter-reset:hl;border-top:1px solid var(--line)}
+.hl li{counter-increment:hl;position:relative;padding:15px 0 15px 42px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.7;color:var(--ink-2)}
+.hl li::before{content:counter(hl,decimal-leading-zero);position:absolute;left:0;top:18px;font-size:12px;font-weight:500;line-height:1.7;color:var(--muted);font-variant-numeric:tabular-nums}
+.hl strong{font-weight:600;color:var(--ink);background:linear-gradient(transparent 62%,#dbe7fb 62%)}
+.bib{position:relative}
+.copy{position:absolute;top:10px;right:10px;min-height:28px;padding:3px 11px;border:1px solid var(--line);border-radius:4px;background:#fff;font:inherit;font-size:11px;color:var(--ink-2);cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.copy:hover,.copy:focus-visible{background:#F5F6F7;border-color:#AAB2BB;color:var(--ink)}
+.bib pre{padding-right:78px}
+.prose p{max-width:68ch;font-size:15px;line-height:1.9}
+pre{margin:0;padding:16px 18px;overflow-x:auto;border:1px solid #e1e7ef;border-radius:10px;background:#f8fafd;font-size:12px;line-height:1.65;color:var(--ink-2)}
+footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+@media(max-width:640px){
+  .wrap{padding-inline:22px}
+  .nav-in{min-height:54px}
+  .head{padding:34px 0 4px}
+  .summary{font-size:16px}
+  .media-block figure{padding:12px;border-radius:12px}
+  .hl li{padding-left:36px;font-size:14.5px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.links a{transition:none}}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-mark" href="/">Yuntae Jeon</a>
+    <a class="back" href="/#publications">← Back</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="head">
+    <p class="venue">Advanced Engineering Informatics · Vol. 62 · 2024</p>
+    <h1>Vision-Based Motion Prediction for Construction Workers Safety in Real-Time Multi-Camera System</h1>
+    <p class="au"><em>Yuntae Jeon</em>, Dai Quoc Tran, Almo Senja Kulinan, Taeheon Kim, Minsoo Park, Seunghee Park</p>
+    <div class="links">
+      <a href="https://doi.org/10.1016/j.aei.2024.102898" target="_blank" rel="noopener">Paper</a>
+      <a href="#citation">BibTeX</a>
+    </div>
+    <p class="summary">We track construction workers and heavy equipment and predict their motion across multiple CCTV cameras by combining object detection, trajectory prediction-based tracking, and multi-camera association on a site map.</p>
+  </header>
+
+  <!-- Media blocks hide themselves if their file is missing, so the page works before assets exist. -->
+
+  <section id="figure-1" class="media-block">
+    <figure data-media>
+      <img width="800" height="443" src="/assets/publications/Vision-Based_Motion_Prediction/main_figure_1.webp?v=1" alt="Overview of the four-step pipeline: object detection, trajectory prediction-based tracking, trajectory interpolation, and multi-camera analysis">
+    </figure>
+  </section>
+
+  <section id="highlights">
+    <div class="sec-head"><h2>Highlights</h2><span class="rule"></span></div>
+    <ul class="hl">
+      <li>We suggest <strong>MPSORT</strong> (Motion Prediction Simple Online and Realtime Tracking) for a <strong>real-time hazard identification</strong> using <strong>Multi-CCTVs</strong>.</li>
+      <li>By <strong>trajectory prediction-based tracking</strong>, we <strong>improve motion prediction accurarcy</strong>.</li>
+      <li>In multi-camera systems, we <strong>localize objects on BEV map</strong> and <strong>identify hazards</strong>.</li>
+    </ul>
+  </section>
+
+  <section id="figure-2" class="media-block tall">
+    <figure data-media>
+      <img width="560" height="690" src="/assets/publications/Vision-Based_Motion_Prediction/main_figure_2.webp?v=1" alt="Multi-camera pipeline from channel-wise detection and tracking to association on the site BEV map">
+    </figure>
+  </section>
+
+  <section id="demo" class="media-block">
+    <figure data-media>
+      <video width="1328" height="432" src="/assets/publications/Vision-Based_Motion_Prediction/demo_video.mp4?v=1" autoplay muted loop playsinline controls preload="metadata"></video>
+    </figure>
+  </section>
+
+  <section id="abstract" class="prose">
+    <div class="sec-head"><h2>Abstract</h2><span class="rule"></span></div>
+    <p>Ensuring worker safety on dynamic construction sites is a significant challenge, especially as it is crucial to immediately identify potential hazards and warn workers. Existing computer vision-based motion prediction methods often overlook the false negative issue caused by the noisy environments of construction sites, and treat tracking and trajectory prediction as disconnected processes.</p>
+    <p>This study introduces MPSORT, a method that suggests trajectory prediction-based tracking with trajectory interpolation for vision-based automated safety monitoring. The proposed method predicts the future movements of construction workers and vehicles using multiple CCTV cameras, and localizes these predictions onto the construction site’s bird’s eye view (BEV) map. This enables to send the real-time warnings to workers in danger, preventing accidents such as collision, fall, and getting stuck.</p>
+    <p>We evaluated the performance of our method in both object tracking and trajectory prediction tasks on dataset from multiple CCTV cameras on construction sites. The object tracking results show an approximate 10% increase in the number of tracked objects, and the trajectory prediction results indicate an ADE of 7.138 and an FDE of 12.493, reflecting improvements of more than 5% and 2% in ADE and FDE, respectively, compared to previous methods. Overall, these findings are significant for minimizing accidents and enhancing safety and efficiency on construction sites.</p>
+  </section>
+
+  <section id="citation">
+    <div class="sec-head"><h2>Citation</h2><span class="rule"></span></div>
+<div class="bib"><button class="copy" id="copyBib" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre id="bibtex">@article{jeon2024vision,
+  title   = {Vision-Based Motion Prediction for Construction Workers Safety in Real-Time Multi-Camera System},
+  author  = {Jeon, Yuntae and Tran, Dai Quoc and Kulinan, Almo Senja and Kim, Taeheon and Park, Minsoo and Park, Seunghee},
+  journal = {Advanced Engineering Informatics},
+  volume  = {62},
+  pages   = {102898},
+  year    = {2024},
+  doi     = {10.1016/j.aei.2024.102898}
+}</pre></div>
+  </section>
+
+  <footer>
+    <span>© 2026 Yuntae Jeon</span>
+  </footer>
+</main>
+
+<script>
+// Remove any media block (and its heading) whose file fails to load.
+document.querySelectorAll('[data-media]').forEach(fig => {
+  const media = fig.querySelector('img,video');
+  const drop = () => fig.closest('section').remove();
+  media.addEventListener('error', drop, { once: true });
+});
+
+// Copy the BibTeX entry to the clipboard.
+(function () {
+  const btn = document.getElementById('copyBib');
+  const text = () => document.getElementById('bibtex').textContent;
+  function fallback() {
+    const t = document.createElement('textarea');
+    t.value = text(); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    t.remove(); return ok;
+  }
+  btn.addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text()); ok = true; } catch (e) { ok = fallback(); }
+    btn.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leveraging Future Trajectory Prediction | Yuntae Jeon</title>
+  <meta name="description" content="Leveraging Future Trajectory Prediction for Multi-Camera People Tracking — IEEE/CVF CVPR Workshops (CVPRW), 2023. Real-time multi-camera people tracking that leverages future trajectory prediction instead of re-identification.">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yuntae Jeon">
+  <meta property="og:title" content="Leveraging Future Trajectory Prediction for Multi-Camera People Tracking">
+  <meta property="og:description" content="IEEE/CVF CVPR Workshops (CVPRW), 2023. Real-time multi-camera people tracking that leverages future trajectory prediction instead of re-identification.">
+  <meta property="og:url" content="https://yuntaej.github.io/publications/Leveraging_Future_Trajectory.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Leveraging Future Trajectory Prediction for Multi-Camera People Tracking">
+  <meta name="twitter:description" content="IEEE/CVF CVPR Workshops (CVPRW), 2023. Real-time multi-camera people tracking that leverages future trajectory prediction instead of re-identification.">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/icons/rocket_icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#fff;--ink:#20242A;--ink-2:#424951;
+  --muted:#626C77;--line:#E1E5E9;--ai:#2456A6;
+  --maxw:820px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;line-height:1.7;letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--ai);outline-offset:5px}
+img,video{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:32px}
+.nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:22px;min-height:64px}
+.nav-mark{font-weight:600;font-size:14px;margin-right:auto;letter-spacing:-.025em;text-decoration:none}
+.nav a.back{color:var(--muted);font-size:12px;text-decoration:none;white-space:nowrap}
+.nav a.back:hover{color:var(--ai)}
+.head{padding:52px 0 8px}
+.venue{font-size:12px;font-weight:600;color:var(--ai);letter-spacing:.01em;margin:0 0 10px}
+h1{font-size:clamp(26px,3.6vw,36px);font-weight:600;line-height:1.28;letter-spacing:-.05em;margin:0 0 16px}
+.au{font-size:14px;color:var(--muted);line-height:1.8;margin:0}
+.au em{font-style:normal;font-weight:600;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 13px;border:1px solid var(--line);border-radius:4px;font-size:12px;color:var(--ink-2);text-decoration:none;transition:background .16s,border-color .16s,color .16s}
+.links a::after{content:'↗';margin-left:2px;font-size:11px;line-height:1;color:#89919A}
+.links a:hover,.links a:focus-visible{background:#F5F6F7;border-color:#AAB2BB;color:var(--ink)}
+.summary{margin:26px 0 0;max-width:62ch;font-size:17px;line-height:1.75;color:var(--ink-2)}
+section{padding:34px 0 4px;scroll-margin-top:64px}
+.media-block{padding-top:28px}
+.media-block+.media-block{padding-top:16px}
+.media-block figure{padding:26px;border:1px solid var(--line);border-radius:16px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:18px}
+.sec-head h2{font-size:19px;font-weight:600;margin:0;letter-spacing:-.035em}
+.sec-head .rule{flex:1;height:1px;background:var(--line)}
+p{margin:0 0 14px;color:var(--ink-2);font-size:14.5px;line-height:1.85}
+figure{margin:0}
+figure img,figure video{display:block;width:100%;height:auto;border-radius:8px}
+.hl{margin:0;padding:0;list-style:none;counter-reset:hl;border-top:1px solid var(--line)}
+.hl li{counter-increment:hl;position:relative;padding:15px 0 15px 42px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.7;color:var(--ink-2)}
+.hl li::before{content:counter(hl,decimal-leading-zero);position:absolute;left:0;top:18px;font-size:12px;font-weight:500;line-height:1.7;color:var(--muted);font-variant-numeric:tabular-nums}
+.hl strong{font-weight:600;color:var(--ink);background:linear-gradient(transparent 62%,#dbe7fb 62%)}
+.bib{position:relative}
+.copy{position:absolute;top:10px;right:10px;min-height:28px;padding:3px 11px;border:1px solid var(--line);border-radius:4px;background:#fff;font:inherit;font-size:11px;color:var(--ink-2);cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.copy:hover,.copy:focus-visible{background:#F5F6F7;border-color:#AAB2BB;color:var(--ink)}
+.bib pre{padding-right:78px}
+.sub{margin:22px 0 10px;font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--muted)}
+.prose p a{text-decoration:underline}
+.note{margin:8px 0 0;max-width:62ch;font-size:13px;line-height:1.7;color:var(--muted)}
+.prose p{max-width:68ch;font-size:15px;line-height:1.9}
+pre{margin:0;padding:16px 18px;overflow-x:auto;border:1px solid #e1e7ef;border-radius:10px;background:#f8fafd;font-size:12px;line-height:1.65;color:var(--ink-2)}
+footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+@media(max-width:640px){
+  .wrap{padding-inline:22px}
+  .nav-in{min-height:54px}
+  .head{padding:34px 0 4px}
+  .summary{font-size:16px}
+  .media-block figure{padding:12px;border-radius:12px}
+  .hl li{padding-left:36px;font-size:14.5px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.links a{transition:none}}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-mark" href="/">Yuntae Jeon</a>
+    <a class="back" href="/#publications">← Back</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="head">
+    <p class="venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW) · 2023</p>
+    <h1>Leveraging Future Trajectory Prediction for Multi-Camera People Tracking</h1>
+    <p class="au"><em>Yuntae Jeon</em>, Dai Quoc Tran, Minsoo Park, Seunghee Park</p>
+    <div class="links">
+      <a href="https://openaccess.thecvf.com/content/CVPR2023W/AICity/html/Jeon_Leveraging_Future_Trajectory_Prediction_for_Multi-Camera_People_Tracking_CVPRW_2023_paper.html" target="_blank" rel="noopener">Paper</a>
+      <a href="https://github.com/yuntaeJ/SCIT-MCMT-Tracking" target="_blank" rel="noopener">Code</a>
+      <a href="#citation">BibTeX</a>
+    </div>
+    <p class="summary">A real-time, low-computation multi-camera people tracking system that predicts future trajectories to match people across cameras, without appearance-based re-identification (ReID)*.</p>
+    <p class="note">* ReID (re-identification) matches identities by comparing visual features extracted from detected bounding boxes.</p>
+  </header>
+
+  <!-- Media blocks hide themselves if their file is missing, so the page works before assets exist. -->
+
+  <section id="figure" class="media-block">
+    <figure data-media>
+      <img width="1100" height="533" src="/assets/publications/Leveraging_Future_Trajectory/main_figure.webp?v=1" alt="Overview of single-camera tracking with trajectory prediction and multi-camera tracking with tracklet association">
+    </figure>
+  </section>
+
+  <section id="solution" class="prose">
+    <div class="sec-head"><h2>Challenges and Solutions</h2><span class="rule"></span></div>
+    <p>Track 1 of the AI City Challenge asks for <strong>detecting and tracking people across multiple camera views</strong>, known as Multi-Camera Multi-Target (MCMT) tracking.</p>
+    <h3 class="sub">Challenges</h3>
+    <ul class="hl">
+      <li><strong>Kalman filter</strong>-based methods are <strong>weak in object overlapping</strong>.</li>
+      <li><strong>ReID</strong>-based methods are <strong>weak when the appearance information</strong> of objects is not clear.</li>
+      <li><strong>ReID</strong>-based methods are <strong>not proper for real-time</strong> application.</li>
+    </ul>
+    <h3 class="sub">Our Solutions</h3>
+    <ul class="hl">
+      <li>Use <strong>trajectory prediction</strong> for Multi-Camera Multi-Target (MCMT) tracking.</li>
+      <li>Utilize only the <strong>motion information from tracklets</strong> of each individual camera for MCMT tracking.</li>
+      <li>Utilize lightweight CNN-based trajectory prediction <strong>without ReID for real-world &amp; real-time application</strong> of MCMT tracking.</li>
+    </ul>
+  </section>
+
+  <section id="demo" class="media-block">
+    <figure data-media>
+      <video width="1280" height="552" src="/assets/publications/Leveraging_Future_Trajectory/demo_video.mp4?v=1" autoplay muted loop playsinline controls preload="metadata"></video>
+    </figure>
+  </section>
+
+  <section id="abstract" class="prose">
+    <div class="sec-head"><h2>Abstract</h2><span class="rule"></span></div>
+    <p>Artificial intelligence-based surveillance system, one of the essential systems for smart cities, plays a critical role in ensuring the safety and well-being of individuals. In this paper, we propose a real-time, low-computation cost Multi-Camera Multi-Target (MCMT) tracking system for people, leveraging deep-learning-based trajectory prediction with spatial-temporal information and social information.</p>
+    <p>By predicting people's future trajectories, our algorithm effectively handles object occlusion problems and maintains accurate tracking while keeping computational costs low. Our approach addresses object occlusion without relying on computationally expensive re-identification, and improves MCMT tracking performance using graph-based tracklet representation, and spectral clustering.</p>
+    <p>As a result, our proposed approach is tested on the 2023 AI City Challenge Track 1 test dataset, automatically generated on the NVIDIA Omniverse Platform, our method achieves an IDF1 score of 0.6171 and real-time performance at 27.6 FPS. Code and pre-trained models are publicly available at <a href="https://github.com/yuntaeJ/SCIT-MCMT-Tracking" target="_blank" rel="noopener">https://github.com/yuntaeJ/SCIT-MCMT-Tracking</a>.</p>
+  </section>
+
+  <section id="citation">
+    <div class="sec-head"><h2>Citation</h2><span class="rule"></span></div>
+<div class="bib"><button class="copy" id="copyBib" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre id="bibtex">@InProceedings{Jeon_2023_CVPR,
+    author    = {Jeon, Yuntae and Tran, Dai Quoc and Park, Minsoo and Park, Seunghee},
+    title     = {Leveraging Future Trajectory Prediction for Multi-Camera People Tracking},
+    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
+    month     = {June},
+    year      = {2023},
+    pages     = {5399-5408},
+    doi       = {10.1109/CVPRW59228.2023.00570}
+}</pre></div>
+  </section>
+
+  <footer>
+    <span>© 2026 Yuntae Jeon</span>
+  </footer>
+</main>
+
+<script>
+// Remove any media block (and its heading) whose file fails to load.
+document.querySelectorAll('[data-media]').forEach(fig => {
+  const media = fig.querySelector('img,video');
+  const drop = () => fig.closest('section').remove();
+  media.addEventListener('error', drop, { once: true });
+});
+
+// Copy the BibTeX entry to the clipboard.
+(function () {
+  const btn = document.getElementById('copyBib');
+  const text = () => document.getElementById('bibtex').textContent;
+  function fallback() {
+    const t = document.createElement('textarea');
+    t.value = text(); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    t.remove(); return ok;
+  }
+  btn.addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text()); ok = true; } catch (e) { ok = fallback(); }
+    btn.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+  });
+})();
+</script>
+</body>
+</html>
