@@ -22,8 +22,6 @@ Audited the page promoted from `v2.html` to `index.html`.
 | ASCE paper | Direct request blocked (403); publisher search result confirms matching title, author and DOI |
 | MSD project | HTTP 200; matching project title |
 | CVPR 2024 and CVPR 2023 papers | HTTP 200 at the corresponding CVF paper URLs |
-| NeRF-Con | HTTP 200; matching paper title |
-| SPIE paper | HTTP 200; response did not provide a readable title, so content verification is limited |
 | US patent | HTTP 200; patent number and title match |
 | Two Korean patents | DOI redirects resolve to KIPRIS (HTTP 200) with the corresponding application numbers; interactive record content not independently verified |
 | VizWiz 2024 and CVAAD competition | HTTP 200; matching event pages |

@@ -36,20 +36,20 @@ img{max-width:100%}
 .nav-mark{font-weight:600;font-size:14px;margin-right:auto;white-space:nowrap;letter-spacing:-.025em}
 .nav a{padding:20px 0;text-decoration:none;color:var(--muted);font-size:12px;white-space:nowrap}
 .nav a:hover{color:var(--ai)}
-.hero{padding:52px 0 20px;scroll-margin-top:84px}
+.hero{padding:52px 0 0;scroll-margin-top:84px}
 .hero-top{display:flex;gap:48px;align-items:flex-start}
 .hero-txt{flex:1;min-width:0}
-.hero h1{font-size:clamp(30px,4vw,42px);font-weight:600;line-height:1.2;letter-spacing:-.055em;margin:0 0 12px}
+.hero h1{font-size:clamp(30px,4vw,42px);font-weight:600;line-height:1.2;letter-spacing:-.055em;margin:0 0 6px}
 .hero h1 span{font-size:.53em;letter-spacing:-.035em;white-space:nowrap}
-.hero .role{font-size:13px;color:var(--muted);margin:0 0 25px}
-.hero p{margin:0 0 14px;color:var(--ink-2);font-size:14px;line-height:1.85}
+.hero .role{font-size:15px;color:var(--muted);margin:0 0 10px}
+.hero p{margin:0;color:var(--ink-2);font-size:16px;line-height:1.6}
 .avatar{flex:0 0 150px;width:150px;height:180px;border-radius:3px;object-fit:cover;object-position:center}
 mark.c,mark.a{background:none;color:var(--ink);font-weight:500}
 .hero .interests{margin:14px 0 0;font-size:12px;color:var(--muted)}
 .hero .interests strong{font-weight:500;color:var(--ink-2)}
 .hero .quote{margin:10px 0 0;font-size:12px;color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}
-.links a,.links .email{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12px;font-weight:500;color:var(--ai)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.links a,.links .email{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:13px;font-weight:500;color:var(--ai)}
 .links a{min-height:32px;padding:4px 11px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);font-weight:400;transition:background .16s,border-color .16s,color .16s}
 .links a::after{content:'↗';margin-left:2px;font-size:11px;line-height:1;color:#89919A}
 .links a:hover,.links a:focus-visible{background:#F5F6F7;border-color:#AAB2BB;color:var(--ink)}
@@ -68,6 +68,8 @@ section{padding:38px 0 12px;scroll-margin-top:86px}
 .filter button[aria-pressed="true"]{border-bottom-color:var(--ai);color:var(--ai);font-weight:600}
 .list{border-top:1px solid var(--line)}
 .item{padding:22px 0;border-bottom:1px solid var(--line)}
+#patentList{border-top:0}
+#patentList .item:first-child{padding-top:0}
 .item.hide{display:none}
 .item .t{font-size:14px;font-weight:600;line-height:1.6;margin-bottom:6px;letter-spacing:-.012em}
 .item .t a{text-decoration:none}
@@ -88,10 +90,11 @@ section{padding:38px 0 12px;scroll-margin-top:86px}
 .tl-item::before{content:'';position:absolute;left:-22px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--surface);border:2px solid #8B949E}
 .tl-item:last-child{padding-bottom:0}
 .tl-item .h{font-size:13px;font-weight:600;line-height:1.5;color:var(--ink)}
+.tl-item .o{font-size:13px;line-height:1.5;color:var(--ink-2);margin-top:2px}
 .tl-item .m{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:3px}
 .tl-item .d{font-size:12px;line-height:1.6;color:var(--ink-2);margin-top:5px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.intro-background{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);gap:54px}
+.intro-background{margin-top:0;padding-top:24px;border-top:1px solid var(--line);gap:54px}
 .intro-column+.intro-column{border-left:1px solid var(--line);padding-left:54px}
 .intro-title{margin:0 0 20px;font-size:20px;font-weight:600;line-height:1.3;letter-spacing:-.035em;color:var(--ink)}
 .honor{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:flex-start}
@@ -109,16 +112,17 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
   .nav-in{gap:20px;min-height:54px}
   .nav-mark{display:none}
   .nav a{padding:17px 0;font-size:11px}
-  .hero{padding:30px 0 12px;scroll-margin-top:74px}
+  .hero{padding:30px 0 0;scroll-margin-top:74px}
   .hero-top{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 18px;align-items:center}
   .hero-txt{display:contents}
   .identity{grid-column:2;grid-row:1;min-width:0}
   .avatar{grid-column:1;grid-row:1;width:88px;height:104px;flex-basis:auto}
   .hero h1{font-size:28px;margin-bottom:7px}
   .hero h1 span{display:block;margin-top:3px;font-size:.55em}
-  .hero p{font-size:14px}
-  .hero .role{margin:0;font-size:12px;line-height:1.5}
+  .hero p{font-size:15px}
+  .hero .role{margin:0;font-size:13px;line-height:1.5}
   .hero .bio{grid-column:1/-1;grid-row:2;margin-top:18px}
+  .hero .links{grid-column:1/-1;grid-row:3}
   .two{grid-template-columns:1fr;gap:24px}
   .intro-background{gap:26px}
   .intro-column+.intro-column{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}
@@ -157,10 +161,11 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
 #pubs .item.has-media>.media{grid-column:1;grid-row:1/span 10;align-self:start;margin:0;aspect-ratio:16/10;border:1px solid #e1e7ef;border-radius:10px;background:#fff;overflow:hidden}
 .media video,.media img{display:block;width:100%;height:100%;object-fit:cover}
 @keyframes appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-#publications{padding-top:28px}
+#publications{padding-top:20px}
+#background{padding-top:20px}
 #publications .skills{margin:0 0 28px}
 @media(max-width:760px){#pubs .item.has-media{display:block}#pubs .item.has-media>.media{margin-bottom:16px}}
-@media(max-width:640px){.skills{grid-template-columns:1fr;gap:12px;margin-top:22px}.skill-card{padding:18px 19px}.intro-background{margin-top:24px}#publications{padding-top:24px}#pubs .item{padding:14px 16px}.filter{gap:4px}}
+@media(max-width:640px){.skills{grid-template-columns:1fr;gap:12px;margin-top:22px}.skill-card{padding:18px 19px}#publications{padding-top:18px}#pubs .item{padding:14px 16px}.filter{gap:4px}}
 @media(prefers-reduced-motion:reduce){#pubs .item{animation:none}.filter button,#pubs .item,.more{transition:none}}
 </style>
 </head>
@@ -170,8 +175,8 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
 <nav class="nav">
   <div class="wrap nav-in">
     <span class="nav-mark">Yuntae Jeon</span>
-    <a href="#focus">About</a>
     <a href="#publications">Publications</a>
+    <a href="#background">Education</a>
     <a href="#patents">Patents</a>
     <a href="#honors">Honors</a>
   </div>
@@ -187,60 +192,17 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
           <h1>Yuntae Jeon <span style="color:var(--muted);font-weight:400">| 전윤태</span></h1>
           <p class="role">Researcher at SKKU Advanced Institute of Nanotechnology (SAINT), South Korea</p>
         </div>
-        <p class="bio">My work connects civil engineering and AI, with a focus on construction safety management and progress tracking, and is now extending to robotic applications for the field. My long-term ambition is to help build a home on Mars.</p>
+        <p class="bio">My work connects civil engineering and AI, with a focus on construction safety management and progress tracking, and is now extending to robotic applications. My long-term ambition is to build a home on Mars.</p>
+        <div class="links">
+          <a href="https://scholar.google.com/citations?user=aOsr8ZUAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Scholar</a>
+          <a href="https://github.com/yuntaeJ" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+          <a href="https://www.linkedin.com/in/yuntaej/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <span class="email"><i class="fas fa-envelope" aria-hidden="true"></i> jyt0131@gmail.com</span>
+        </div>
       </div>
       <img class="avatar" src="/assets/img/face.png" alt="Yuntae Jeon">
     </div>
 
-    <div class="links">
-      <a href="https://scholar.google.com/citations?user=aOsr8ZUAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Scholar</a>
-      <a href="https://github.com/yuntaeJ" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-      <a href="https://www.linkedin.com/in/yuntaej/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
-      <span class="email"><i class="fas fa-envelope" aria-hidden="true"></i> jyt0131@gmail.com</span>
-    </div>
-
-    <div class="two intro-background" aria-label="Education and experience">
-      <div class="intro-column">
-        <h2 class="intro-title">Education</h2>
-        <div class="tl">
-          <div class="tl-item civil">
-            <div class="h">M.S., Global Smart City</div>
-            <div class="m">Sungkyunkwan University · 2023.03–2025.02</div>
-            <div class="d">Advisor: Prof. Seunghee Park<br>Korean Presidential Science Scholarship for Graduate Students</div>
-          </div>
-          <div class="tl-item cs">
-            <div class="h">KIC Tech Frontier</div>
-            <div class="m">UC Berkeley, Haas School of Business · 2023.07–08</div>
-          </div>
-          <div class="tl-item">
-            <div class="h">B.S., Civil Engineering &amp; Computer Science</div>
-            <div class="m">Sungkyunkwan University · 2019.03–2023.02</div>
-            <div class="d">Summa Cum Laude (Top 5%)<br>
-              Best Graduation Paper Award (3rd Place)</div>
-          </div>
-        </div>
-      </div>
-      <div class="intro-column">
-        <h2 class="intro-title">Experience</h2>
-        <div class="tl">
-          <div class="tl-item cs">
-            <div class="h">Researcher — SKKU Advanced Institute of Nanotechnology (SAINT)</div>
-            <div class="m">2026.10 – Present</div>
-            <div class="d">Develop novel construction materials and robot control systems for use on construction sites.</div>
-          </div>
-          <div class="tl-item cs">
-            <div class="h">AI Researcher — DeltaX</div>
-            <div class="m">2025.02 – 2026.09</div>
-            <div class="d">Develop, deploy, and support the operation of smart factory vision solutions for automotive press lines at Kia Motors and Hyundai Motor Company.</div>
-          </div>
-          <div class="tl-item cs">
-            <div class="h">AI Researcher — Smartinside AI</div>
-            <div class="m">2021.09 – 2023.02</div>
-            <div class="d">Developed CCTV video analytics for Hyundai E&amp;C, DL E&amp;C, and POSCO E&amp;C to support worker safety management, analyze heavy equipment utilization, and monitor construction progress.</div>
-          </div>
-        </div>
-      </div>
-    </div>
   </header>
 
   <!-- ============ RESEARCH ============ -->
@@ -254,8 +216,8 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
       <article class="skill-card">
         <h2>Civil Engineering &amp; Architecture</h2>
         <ul>
-          <li><strong>Site representation and progress evaluation.</strong> My research combines neural radiance fields (NeRF) with building information modeling (BIM) to represent construction scenes and evaluate progress.</li>
-          <li><strong>Construction safety.</strong> My work explores worker motion prediction across multiple cameras to support construction safety.</li>
+          <li><strong>Site representation and progress evaluation.</strong> My research combines deep learning-based 3D scene reconstruction with building information modeling (BIM) to represent construction scenes and evaluate progress.</li>
+          <li><strong>Construction safety.</strong> My work explores worker motion prediction across multiple CCTV cameras to support construction safety.</li>
         </ul>
       </article>
       <article class="skill-card">
@@ -276,10 +238,11 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
     <div class="list" id="pubs">
 
       <article class="item has-media" data-d="ai">
-        <div class="media"><video data-src="/assets/publications/VLSplat_Vision-Language_Guided/thumb.mp4" muted loop playsinline preload="metadata"></video></div>
-        <div class="t">VLSplat: Vision-Language Guided Object-Centric 3D Gaussian Splatting via Scene Graph</div>
+        <div class="media"><video poster="/assets/publications/VLSplat_Vision-Language_Guided/thumbnail.webp?v=3" data-src="/assets/publications/VLSplat_Vision-Language_Guided/thumb.mp4?v=3" data-still="7" muted loop playsinline preload="metadata"></video></div>
+        <div class="t"><a href="https://vlsplat.github.io/" target="_blank" rel="noopener">VLSplat: Vision-Language Guided Object-Centric 3D Gaussian Splatting via Scene Graph</a></div>
         <div class="au"><em>Yuntae Jeon</em>, Younho Jeon, Sujin Jin, Sungho Jo, Seunghee Park</div>
         <div class="vn"><i>Conference on Neural Information Processing Systems (NeurIPS)</i> · <span style="color:var(--ai);font-weight:600">🎉 Spotlight (Top 1%)</span> · <span class="yr">2026</span></div>
+        <div class="row"><a class="btn" href="https://vlsplat.github.io/" target="_blank" rel="noopener">Project Page</a><a class="btn" href="https://arxiv.org/abs/2611.01939" target="_blank" rel="noopener">Paper</a><a class="btn" href="https://github.com/yuntaeJ/VLSplat" target="_blank" rel="noopener">Code</a></div>
       </article>
 
       <article class="item has-media" data-d="civil">
@@ -300,7 +263,7 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
 
       <article class="item" data-d="civil">
         <div class="t">Leveraging Semi-Supervised Learning for Domain Adaptation: Enhancing Safety at Construction Sites through Long-Tailed Object Detection</div>
-        <div class="au">Dai Quoc Tran, <em>Yuntae Jeon</em>, Armstrong Ahboah, Jinyeong Bak, Minsoo Park, Seunghee Park</div>
+        <div class="au">Dai Quoc Tran, <em>Yuntae Jeon</em>, Armstrong Aboah, Jinyeong Bak, Minsoo Park, Seunghee Park</div>
         <div class="vn"><i>ASCE's Journal of Construction Engineering and Management</i> · <span class="yr">2024</span></div>
         <div class="row"><a class="btn" href="https://ascelibrary.org/doi/10.1061/JCEMD4.COENG-15259" target="_blank" rel="noopener">Paper</a></div>
       </article>
@@ -320,20 +283,6 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
         <div class="row"><a class="btn" href="https://openaccess.thecvf.com/content/CVPR2024W/AICity/html/Tran_Low-Light_Image_Enhancement_Framework_for_Improved_Object_Detection_in_Fisheye_CVPRW_2024_paper.html" target="_blank" rel="noopener">Paper</a></div>
       </article>
 
-      <article class="item" data-d="civil">
-        <div class="t">NeRF-Con: Neural Radiance Fields for Automated Construction Progress Monitoring</div>
-        <div class="au"><em>Yuntae Jeon</em>, Almo Senja Kulinan, Dai Quoc Tran, Minsoo Park, Seunghee Park</div>
-        <div class="vn"><i>Int. Symposium on Automation and Robotics in Construction (ISARC)</i> · <span class="yr">2024</span></div>
-        <div class="row"><a class="btn" href="https://www.iaarc.org/publications/2024_proceedings_of_the_41st_isarc_lille_france/nerf-con_neural_radiance_fields_for_automated_construction_progress_monitoring.html" target="_blank" rel="noopener">Paper</a></div>
-      </article>
-
-      <article class="item" data-d="civil">
-        <div class="t">Multi-modal AI-based water pipeline data accumulation and leakage prediction research using image and ultrasound data</div>
-        <div class="au"><em>Yuntae Jeon</em>, Byoungjoon Yu, Dongyoung Ko, Dai Quoc Tran, Seunghee Park</div>
-        <div class="vn"><i>SPIE Smart Structures + Nondestructive Evaluation</i> · <span class="yr">2024</span></div>
-        <div class="row"><a class="btn" href="https://www.spiedigitallibrary.org/conference-proceedings-of-spie/12949/3007717/Multi-modal-AI-based-water-pipeline-data-accumulation-and-leakage/10.1117/12.3007717.short" target="_blank" rel="noopener">Paper</a></div>
-      </article>
-
       <article class="item has-media" data-d="ai">
         <div class="media"><img src="/assets/publications/Leveraging_Future_Trajectory/thumbnail.webp?v=1" alt="Overview of single-camera and multi-camera tracking with future trajectory prediction" width="960" height="600"></div>
         <div class="t"><a href="/publications/Leveraging_Future_Trajectory.html">Leveraging Future Trajectory Prediction for Multi-Camera People Tracking</a></div>
@@ -342,6 +291,58 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
         <div class="row"><a class="btn" href="/publications/Leveraging_Future_Trajectory.html">Project Page</a><a class="btn" href="https://openaccess.thecvf.com/content/CVPR2023W/AICity/html/Jeon_Leveraging_Future_Trajectory_Prediction_for_Multi-Camera_People_Tracking_CVPRW_2023_paper.html" target="_blank" rel="noopener">Paper</a><a class="btn" href="https://github.com/yuntaeJ/SCIT-MCMT-Tracking" target="_blank" rel="noopener">Code</a></div>
       </article>
 
+    </div>
+  </section>
+
+  <!-- ============ BACKGROUND ============ -->
+  <section id="background" class="rv">
+    <div class="two intro-background" aria-label="Education and experience">
+      <div class="intro-column">
+        <h2 class="intro-title">Education</h2>
+        <div class="tl">
+          <div class="tl-item civil">
+            <div class="h">Sungkyunkwan University</div>
+            <div class="o">M.S., Global Smart City</div>
+            <div class="m">2023.03–2025.02</div>
+            <div class="d">Advisor: Prof. Seunghee Park<br>Korean Presidential Science Scholarship (Graduate)</div>
+          </div>
+          <div class="tl-item cs">
+            <div class="h">UC Berkeley, Haas School of Business</div>
+            <div class="o">KIC Tech Frontier</div>
+            <div class="m">2023.07–08</div>
+          </div>
+          <div class="tl-item">
+            <div class="h">Sungkyunkwan University</div>
+            <div class="o">B.S., Civil Engineering &amp; Computer Science</div>
+            <div class="m">2019.03–2023.02</div>
+            <div class="d">Summa Cum Laude<br>
+              Best Graduation Paper Award</div>
+          </div>
+        </div>
+      </div>
+      <div class="intro-column">
+        <h2 class="intro-title">Experience</h2>
+        <div class="tl">
+          <div class="tl-item cs">
+            <div class="h">SKKU Advanced Institute of Nanotechnology (SAINT)</div>
+            <div class="o">Researcher</div>
+            <div class="m">2026.10 – Present</div>
+            <div class="d">Develop novel construction materials and robot control systems for use on construction sites.</div>
+          </div>
+          <div class="tl-item cs">
+            <div class="h">DeltaX</div>
+            <div class="o">AI Researcher</div>
+            <div class="m">2025.02 – 2026.09</div>
+            <div class="d">Develop, deploy, and support the operation of smart factory vision solutions for automotive press lines at Kia Motors and Hyundai Motor Company.</div>
+          </div>
+          <div class="tl-item cs">
+            <div class="h">Smartinside AI</div>
+            <div class="o">AI Researcher</div>
+            <div class="m">2021.09 – 2023.02</div>
+            <div class="d">Developed CCTV video analytics for Hyundai E&amp;C, DL E&amp;C, and POSCO E&amp;C to support worker safety management, analyze heavy equipment utilization, and monitor construction progress.</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -428,7 +429,7 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
       <div class="honor">
         <div class="yr">2024–25</div>
         <div class="b">
-          <div class="h">Korean Presidential Science Scholarship for Graduate Students </div>
+          <div class="h">Korean Presidential Science Scholarship (Graduate)</div>
           <div class="s">1st cohort, Construction &amp; Transportation · 제1기 대학원 대통령과학장학생 ($14,000)</div>
         </div>
       </div>
@@ -473,7 +474,7 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
 
   <footer>
     <span>© 2026 Yuntae Jeon</span>
-    <span>Last updated · Oct 2026</span>
+    <span>Last updated · Nov 2026</span>
   </footer>
 </main>
 
