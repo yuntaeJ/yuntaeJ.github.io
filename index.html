@@ -583,6 +583,36 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
 .pub-group.a .item{background:var(--aic-bg);border-color:var(--aic-bd)}
 .pub-group.c .item:hover{border-color:var(--civ)}
 .pub-group.a .item:hover{border-color:var(--aic)}
+/* nav: centered table-of-contents dropdown */
+.nav-in{position:relative;justify-content:space-between;overflow:visible}
+.nav-mark{margin-right:0}
+.toc{position:relative;margin-left:-16px}
+.toc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:7px 16px;border:1px solid transparent;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink-2);user-select:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.toc[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.toc summary:hover{border-color:#AAB2BB;color:var(--ink)}
+.toc-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:190px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #1b26330f;display:flex;flex-direction:column}
+.nav .toc-menu a{padding:8px 12px;border-radius:8px;font-size:13px;color:var(--ink-2)}
+.nav .toc-menu a:hover{background:#F5F6F7;color:var(--ink)}
+.lang-toggle{margin-left:auto}
+
+/* A: frosted bar + current-section label */
+.nav{background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom-color:rgba(225,229,233,.7);transition:box-shadow .25s}
+.nav.scrolled{box-shadow:0 6px 24px #1b263308}
+.toc summary{background:rgba(255,255,255,.6);border-color:var(--line)!important;transition:border-color .2s,background .2s}
+.toc summary:hover{background:#fff}
+.toc-cur{color:var(--muted);font-weight:500;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .3s ease,opacity .25s}
+.toc-cur.on{max-width:160px;opacity:1}
+.toc-cur::before{content:'·';margin:0 6px 0 0;color:#AAB2BB}
+.toc-menu{background:#fff;box-shadow:0 14px 40px #1b263314}
+.toc[open] .toc-menu{animation:tocIn .18s ease-out}
+@keyframes tocIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.nav .toc-menu a{display:flex;align-items:center;gap:10px}
+.nav .toc-menu a::before{content:'';width:6px;height:6px;border-radius:50%;background:transparent;transition:background .2s}
+.nav .toc-menu a.active{color:var(--ink);font-weight:600}
+.nav .toc-menu a.active::before{background:var(--ai)}
+@media(prefers-reduced-motion:reduce){.toc[open] .toc-menu{animation:none}.toc-cur{transition:none}}
 </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XVJPSB1JCK"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XVJPSB1JCK');</script>
@@ -592,12 +622,16 @@ footer{margin-top:60px;padding:24px 0 36px;border-top:1px solid var(--line);font
 
 <nav class="nav">
   <div class="wrap nav-in">
-    <span class="nav-mark">Yuntae Jeon</span>
-    <a href="#record">Highlights</a>
-    <a href="#publications">Publications</a>
-    <a href="#background">Education</a>
-    <a href="#patents">Patents</a>
-    <a href="#honors">Honors</a>
+    <details class="toc">
+      <summary><span class="toc-label">Contents</span><span class="toc-cur" aria-live="polite"></span></summary>
+      <nav class="toc-menu" aria-label="Contents">
+        <a href="#record">Highlights</a>
+        <a href="#publications">Publications</a>
+        <a href="#background">Education</a>
+        <a href="#patents">Patents</a>
+        <a href="#honors">Honors</a>
+      </nav>
+    </details>
     <span class="lang-toggle" aria-label="Language"><a href="/" lang="en" aria-current="page">EN</a><a href="/ko/" lang="ko">한국어</a></span>
   </div>
 </nav>
@@ -966,6 +1000,25 @@ document.querySelectorAll('.media video').forEach(video => {
     } else video.pause();
   }), { threshold: .35 }).observe(video);
 });
+document.querySelectorAll('.toc-menu a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
+document.addEventListener('click',e=>{const d=document.querySelector('.toc');if(d&&!d.contains(e.target))d.open=false;});
+// Scroll-spy: show the current section in the Contents button.
+(function(){
+  const nav=document.querySelector('.nav'), cur=document.querySelector('.toc-cur');
+  const links=[...document.querySelectorAll('.toc-menu a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function spy(){
+    nav.classList.toggle('scrolled',scrollY>8);
+    let active=null;
+    for(const s of secs){ if(s.getBoundingClientRect().top<=window.innerHeight*0.35) active=s; }
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2) active=secs[secs.length-1];
+    links.forEach(a=>a.classList.toggle('active',active&&a.getAttribute('href')==='#'+active.id));
+    const a=links.find(l=>l.classList.contains('active'));
+    if(a) cur.textContent=a.textContent;
+    cur.classList.toggle('on',!!a);
+  }
+  addEventListener('scroll',spy,{passive:true}); spy();
+})();
 collection('patentList', 'morePatents');
 collection('awards', 'moreAwards');
 collection('schols', 'moreSchols');
