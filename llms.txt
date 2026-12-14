@@ -25,3 +25,5 @@
 - [Korean homepage (한국어)](https://yuntaej.github.io/ko/)
 - [Google Scholar](https://scholar.google.com/citations?user=aOsr8ZUAAAAJ)
 - [GitHub](https://github.com/yuntaeJ)
+- [ORCID](https://orcid.org/0000-0002-1777-5297)
+- [Semantic Scholar](https://www.semanticscholar.org/author/Yuntae-Jeon/2172077655)
