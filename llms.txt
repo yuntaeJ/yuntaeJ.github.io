@@ -13,7 +13,7 @@
 - AI & computer vision: 3D scene understanding and 3D Gaussian Splatting, floor plan generation, multi-camera tracking
 
 ## Selected publications
-- [VLSplat: Vision-Language Guided Object-Centric 3D Gaussian Splatting via Scene Graph](https://vlsplat.github.io/): Conference on Neural Information Processing Systems (NeurIPS 2026), 2026 (first author) — NeurIPS 2026 Spotlight
+- [VLSplat: Vision-Language Guided Object-Centric 3D Gaussian Splatting via Scene Graph](https://vlsplat.github.io/): Conference on Neural Information Processing Systems (NeurIPS 2026), 2026 (first author) — NeurIPS 2026 Spotlight ([OpenReview](https://openreview.net/forum?id=wB1qrn1Paj))
 - [Neural radiance fields for construction site scene representation and progress evaluation with BIM](https://yuntaej.github.io/publications/Neural_radiance_fields.html): Automation in Construction, 2025 (first author) — cited by 16
 - [Vision-Based Motion Prediction for Construction Workers Safety in Real-Time Multi-Camera System](https://yuntaej.github.io/publications/Vision-Based_Motion_Prediction.html): Advanced Engineering Informatics, 2024 (first author) — cited by 53
 - [Leveraging Semi-Supervised Learning for Domain Adaptation: Enhancing Safety at Construction Sites through Long-Tailed Object Detection](https://ascelibrary.org/doi/10.1061/JCEMD4.COENG-15259): Journal of Construction Engineering and Management (ASCE), 2024 — cited by 30
@@ -32,4 +32,5 @@
 - [Google Scholar](https://scholar.google.com/citations?user=aOsr8ZUAAAAJ)
 - [GitHub](https://github.com/yuntaeJ)
 - [ORCID](https://orcid.org/0000-0002-1777-5297)
+- [OpenReview](https://openreview.net/profile?id=~Yuntae_Jeon1)
 - [Semantic Scholar](https://www.semanticscholar.org/author/Yuntae-Jeon/2172077655)
