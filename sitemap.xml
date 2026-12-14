@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://yuntaej.github.io/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yuntaej.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yuntaej.github.io/ko/"/>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://yuntaej.github.io/ko/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yuntaej.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yuntaej.github.io/ko/"/>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://yuntaej.github.io/publications/Neural_radiance_fields.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://yuntaej.github.io/publications/Vision-Based_Motion_Prediction.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://yuntaej.github.io/publications/Leveraging_Future_Trajectory.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+</urlset>
